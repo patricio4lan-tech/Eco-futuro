@@ -1,0 +1,861 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>EcoFuturo — Protejamos el Medio Ambiente</title>
+    <link href="https://cdn.jsdelivr.net/npm/tailwindcss@2.2.19/dist/tailwind.min.css" rel="stylesheet" />
+    <link href="https://fonts.googleapis.com/css2?family=Quicksand:wght@400;500;600;700&display=swap" rel="stylesheet" />
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        body {
+            font-family: 'Quicksand', sans-serif;
+            background: #e0f7fa;
+            overflow-x: hidden;
+            scroll-behavior: smooth;
+        }
+
+        /* Frutiger Aero fondo */
+        .frutiger-bg {
+            background: linear-gradient(180deg, #87CEEB 0%, #b5e8f7 40%, #d4f5e9 70%, #a8e6cf 100%);
+            position: relative;
+        }
+        .frutiger-bg::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: radial-gradient(circle at 20% 30%, rgba(255, 255, 255, 0.4) 0%, transparent 50%),
+                radial-gradient(circle at 80% 70%, rgba(255, 255, 255, 0.3) 0%, transparent 50%);
+            pointer-events: none;
+            z-index: 0;
+        }
+
+        /* Burbujas */
+        .bubbles {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            overflow: hidden;
+            z-index: 0;
+            pointer-events: none;
+        }
+        .bubble {
+            position: absolute;
+            bottom: -80px;
+            border-radius: 50%;
+            background: rgba(255, 255, 255, 0.25);
+            box-shadow: inset 0 0 20px rgba(255, 255, 255, 0.5), 0 8px 24px rgba(255, 255, 255, 0.2);
+            animation: float 12s infinite ease-in-out;
+        }
+        @keyframes float {
+            0% {
+                transform: translateY(0) scale(1);
+                opacity: 0.6;
+            }
+            50% {
+                opacity: 1;
+            }
+            100% {
+                transform: translateY(-110vh) scale(1.1);
+                opacity: 0.2;
+            }
+        }
+
+        /* Glassmorphism / Cristal */
+        .glass {
+            background: rgba(255, 255, 255, 0.25);
+            backdrop-filter: blur(14px);
+            -webkit-backdrop-filter: blur(14px);
+            border: 1px solid rgba(255, 255, 255, 0.45);
+            border-radius: 28px;
+            box-shadow: 0 8px 32px rgba(0, 80, 80, 0.12);
+        }
+        .glass-dark {
+            background: rgba(0, 50, 50, 0.2);
+            backdrop-filter: blur(10px);
+            -webkit-backdrop-filter: blur(10px);
+            border: 1px solid rgba(255, 255, 255, 0.25);
+            border-radius: 28px;
+        }
+        .btn-glossy {
+            background: linear-gradient(145deg, #4caf9e, #2d8a7a);
+            border: none;
+            border-radius: 50px;
+            padding: 12px 28px;
+            color: white;
+            font-weight: 600;
+            font-size: 1rem;
+            box-shadow: 0 6px 20px rgba(45, 138, 122, 0.4), inset 0 2px 4px rgba(255, 255, 255, 0.3);
+            transition: all 0.25s ease;
+            cursor: pointer;
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+        }
+        .btn-glossy:hover {
+            transform: translateY(-3px) scale(1.02);
+            box-shadow: 0 12px 32px rgba(45, 138, 122, 0.5), inset 0 2px 6px rgba(255, 255, 255, 0.4);
+        }
+        .btn-glossy:active {
+            transform: scale(0.97);
+        }
+
+        .btn-outline-glossy {
+            background: transparent;
+            border: 2px solid rgba(255, 255, 255, 0.7);
+            border-radius: 50px;
+            padding: 10px 24px;
+            color: white;
+            font-weight: 600;
+            backdrop-filter: blur(4px);
+            transition: all 0.25s ease;
+            cursor: pointer;
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+        }
+        .btn-outline-glossy:hover {
+            background: rgba(255, 255, 255, 0.2);
+            transform: translateY(-2px);
+            box-shadow: 0 8px 24px rgba(0, 0, 0, 0.08);
+        }
+
+        .card-frutiger {
+            background: rgba(255, 255, 255, 0.6);
+            backdrop-filter: blur(12px);
+            -webkit-backdrop-filter: blur(12px);
+            border-radius: 32px;
+            padding: 28px 24px;
+            border: 1px solid rgba(255, 255, 255, 0.7);
+            box-shadow: 0 12px 40px rgba(0, 100, 100, 0.08);
+            transition: all 0.3s ease;
+        }
+        .card-frutiger:hover {
+            transform: translateY(-6px);
+            box-shadow: 0 24px 60px rgba(0, 120, 120, 0.15);
+            background: rgba(255, 255, 255, 0.75);
+        }
+
+        .title-gradient {
+            background: linear-gradient(135deg, #0b6b5a, #2d9c8a, #5fc1b0);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+
+        .leaf-icon {
+            display: inline-block;
+            filter: drop-shadow(0 4px 8px rgba(0, 180, 150, 0.3));
+        }
+
+        /* Chat bot */
+        #chat-box {
+            max-height: 320px;
+            overflow-y: auto;
+            scroll-behavior: smooth;
+        }
+        #chat-box::-webkit-scrollbar {
+            width: 6px;
+        }
+        #chat-box::-webkit-scrollbar-track {
+            background: rgba(200, 240, 230, 0.3);
+            border-radius: 20px;
+        }
+        #chat-box::-webkit-scrollbar-thumb {
+            background: #4caf9e;
+            border-radius: 20px;
+        }
+
+        .msg-bot {
+            background: rgba(255, 255, 255, 0.7);
+            backdrop-filter: blur(6px);
+            border-radius: 20px 20px 20px 4px;
+            padding: 12px 18px;
+            max-width: 80%;
+            border: 1px solid rgba(255, 255, 255, 0.5);
+            color: #1a3a35;
+            font-weight: 500;
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.04);
+        }
+        .msg-user {
+            background: linear-gradient(135deg, #2d8a7a, #4caf9e);
+            border-radius: 20px 20px 4px 20px;
+            padding: 12px 18px;
+            max-width: 80%;
+            color: white;
+            font-weight: 500;
+            box-shadow: 0 4px 16px rgba(45, 138, 122, 0.25);
+        }
+
+        .input-chat {
+            background: rgba(255, 255, 255, 0.6);
+            backdrop-filter: blur(6px);
+            border: 1px solid rgba(255, 255, 255, 0.5);
+            border-radius: 40px;
+            padding: 14px 24px;
+            font-size: 1rem;
+            width: 100%;
+            outline: none;
+            transition: all 0.2s;
+            color: #1a3a35;
+            font-weight: 500;
+        }
+        .input-chat:focus {
+            border-color: #4caf9e;
+            box-shadow: 0 0 0 4px rgba(76, 175, 158, 0.2);
+            background: rgba(255, 255, 255, 0.8);
+        }
+
+        /* Responsive grid helpers */
+        @media (max-width: 640px) {
+            .hero-title {
+                font-size: 2.2rem !important;
+            }
+            .glass {
+                border-radius: 20px;
+            }
+            .card-frutiger {
+                padding: 20px 16px;
+            }
+        }
+
+        /* Animaciones suaves */
+        .fade-up {
+            opacity: 0;
+            transform: translateY(30px);
+            transition: opacity 0.8s ease, transform 0.8s ease;
+        }
+        .fade-up.show {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        .pulse-glow {
+            animation: pulseGlow 3s infinite ease-in-out;
+        }
+        @keyframes pulseGlow {
+            0%,
+            100% {
+                box-shadow: 0 0 0 0 rgba(76, 175, 158, 0.3);
+            }
+            50% {
+                box-shadow: 0 0 0 16px rgba(76, 175, 158, 0);
+            }
+        }
+
+        /* Dropdown menu de acciones */
+        .dropdown-acciones {
+            position: relative;
+            display: inline-block;
+        }
+        .dropdown-content {
+            display: none;
+            position: absolute;
+            background: rgba(255, 255, 255, 0.9);
+            backdrop-filter: blur(14px);
+            min-width: 260px;
+            border-radius: 24px;
+            padding: 12px 0;
+            box-shadow: 0 20px 60px rgba(0, 0, 0, 0.12);
+            border: 1px solid rgba(255, 255, 255, 0.5);
+            z-index: 50;
+            top: calc(100% + 12px);
+            left: 0;
+        }
+        .dropdown-content a {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            padding: 12px 24px;
+            color: #1a3a35;
+            font-weight: 500;
+            transition: background 0.2s;
+            text-decoration: none;
+        }
+        .dropdown-content a:hover {
+            background: rgba(76, 175, 158, 0.12);
+        }
+        .dropdown-acciones:hover .dropdown-content {
+            display: block;
+        }
+
+        /* hoja decorativa */
+        .leaf-deco {
+            position: absolute;
+            opacity: 0.15;
+            pointer-events: none;
+            z-index: 0;
+        }
+
+        .nav-link {
+            position: relative;
+            font-weight: 600;
+            color: #1a4a40;
+            transition: color 0.2s;
+        }
+        .nav-link::after {
+            content: '';
+            position: absolute;
+            bottom: -4px;
+            left: 0;
+            width: 0;
+            height: 3px;
+            background: linear-gradient(90deg, #4caf9e, #2d8a7a);
+            border-radius: 20px;
+            transition: width 0.3s;
+        }
+        .nav-link:hover::after {
+            width: 100%;
+        }
+        .nav-link:hover {
+            color: #0b6b5a;
+        }
+    </style>
+</head>
+<body>
+
+    <!-- ====== NAVBAR ====== -->
+    <nav class="fixed top-0 left-0 w-full z-50 px-4 py-3" style="background: rgba(255,255,255,0.2); backdrop-filter: blur(16px); border-bottom: 1px solid rgba(255,255,255,0.3);">
+        <div class="max-w-7xl mx-auto flex items-center justify-between">
+            <a href="#" class="flex items-center gap-2 text-2xl font-bold" style="color:#0b6b5a;">
+                <span style="font-size:1.8rem;">🌿</span> EcoFuturo
+            </a>
+            <div class="hidden md:flex items-center gap-8">
+                <a href="#inicio" class="nav-link">Inicio</a>
+                <a href="#quienes" class="nav-link">¿Quiénes Somos?</a>
+                <a href="#servicios" class="nav-link">Servicios</a>
+                <a href="#contacto" class="nav-link">Contacto</a>
+                <a href="#noticias" class="nav-link">Noticias</a>
+            </div>
+            <button id="menuToggle" class="md:hidden text-3xl" style="color:#0b6b5a;">☰</button>
+        </div>
+        <!-- mobile menu -->
+        <div id="mobileMenu" class="md:hidden hidden flex-col gap-3 mt-4 px-2 pb-4 rounded-3xl" style="background: rgba(255,255,255,0.3); backdrop-filter: blur(12px);">
+            <a href="#inicio" class="nav-link px-3 py-2">Inicio</a>
+            <a href="#quienes" class="nav-link px-3 py-2">¿Quiénes Somos?</a>
+            <a href="#servicios" class="nav-link px-3 py-2">Servicios</a>
+            <a href="#contacto" class="nav-link px-3 py-2">Contacto</a>
+            <a href="#noticias" class="nav-link px-3 py-2">Noticias</a>
+        </div>
+    </nav>
+
+    <!-- ====== HERO / INICIO ====== -->
+    <section id="inicio" class="frutiger-bg min-h-screen flex items-center relative pt-20">
+        <!-- burbujas -->
+        <div class="bubbles" id="bubblesContainer"></div>
+
+        <div class="relative z-10 max-w-7xl mx-auto px-4 py-20 w-full">
+            <div class="grid md:grid-cols-2 gap-12 items-center">
+                <div class="fade-up">
+                    <span class="inline-block px-5 py-2 rounded-full text-sm font-bold text-white mb-4" style="background: linear-gradient(135deg,#2d8a7a,#4caf9e); box-shadow: 0 4px 16px rgba(45,138,122,0.3);">
+                        🌱 Campaña Ambiental
+                    </span>
+                    <h1 class="hero-title text-5xl md:text-6xl font-bold leading-tight" style="color:#0b4a3a;">
+                        Bienvenidos a <br /><span class="title-gradient" style="font-size:1.2em;">EcoFuturo</span>
+                    </h1>
+                    <p class="text-lg mt-4" style="color:#1d5a4a; font-weight:500; max-width:500px;">
+                        Protegemos el medio ambiente, conservamos áreas verdes y preservamos las especies silvestres para las futuras generaciones.
+                    </p>
+                    <div class="flex flex-wrap gap-4 mt-8">
+                        <button class="btn-glossy" onclick="document.getElementById('quienes').scrollIntoView({behavior:'smooth'})">
+                            🌍 Conócenos
+                        </button>
+                        <button class="btn-outline-glossy" onclick="document.getElementById('acciones').scrollIntoView({behavior:'smooth'})" style="color:#0b5a4a; border-color:#4caf9e;">
+                            🌿 Acciones
+                        </button>
+                    </div>
+                </div>
+                <div class="fade-up flex justify-center">
+                    <div class="glass p-4 md:p-8 rounded-full inline-block" style="background: rgba(255,255,255,0.2);">
+                        <div class="rounded-full bg-white p-6 shadow-xl" style="background: radial-gradient(circle at 30% 30%, #d4f5e9, #a8e6cf);">
+                            <span style="font-size:8rem;">🌎</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- cards rápidas -->
+            <div class="grid grid-cols-2 md:grid-cols-4 gap-4 mt-16 fade-up">
+                <div class="card-frutiger text-center py-4 px-2">
+                    <span style="font-size:2.2rem;">🌳</span>
+                    <p class="font-bold mt-1" style="color:#0b5a4a;">Reforestación</p>
+                </div>
+                <div class="card-frutiger text-center py-4 px-2">
+                    <span style="font-size:2.2rem;">♻️</span>
+                    <p class="font-bold mt-1" style="color:#0b5a4a;">Reciclaje</p>
+                </div>
+                <div class="card-frutiger text-center py-4 px-2">
+                    <span style="font-size:2.2rem;">💧</span>
+                    <p class="font-bold mt-1" style="color:#0b5a4a;">Ahorro de Agua</p>
+                </div>
+                <div class="card-frutiger text-center py-4 px-2">
+                    <span style="font-size:2.2rem;">🐾</span>
+                    <p class="font-bold mt-1" style="color:#0b5a4a;">Fauna</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ====== QUIÉNES SOMOS ====== -->
+    <section id="quienes" class="py-24 relative" style="background: linear-gradient(180deg, #d4f5e9, #b5e8f7 60%, #87CEEB);">
+        <div class="max-w-7xl mx-auto px-4">
+            <div class="text-center fade-up">
+                <span class="inline-block px-5 py-2 rounded-full text-sm font-bold text-white mb-2" style="background: linear-gradient(135deg,#2d8a7a,#4caf9e);">🌱 ¿Quiénes Somos?</span>
+                <h2 class="text-4xl md:text-5xl font-bold mt-2 title-gradient">Nuestro Propósito</h2>
+                <p class="mt-3 max-w-2xl mx-auto text-lg" style="color:#1d5a4a; font-weight:500;">
+                    Promover el cuidado del medio ambiente mediante la educación ambiental, la conservación de la biodiversidad y la adopción de hábitos sustentables.
+                </p>
+            </div>
+
+            <div class="grid md:grid-cols-3 gap-8 mt-16">
+                <div class="card-frutiger fade-up text-center">
+                    <span style="font-size:3rem;">📚</span>
+                    <h3 class="font-bold text-xl mt-4" style="color:#0b5a4a;">Educar sobre la biodiversidad</h3>
+                    <p class="mt-2" style="color:#2a5a4a;">Conocimiento para proteger cada especie y ecosistema.</p>
+                </div>
+                <div class="card-frutiger fade-up text-center" style="transition-delay:0.1s;">
+                    <span style="font-size:3rem;">🌍</span>
+                    <h3 class="font-bold text-xl mt-4" style="color:#0b5a4a;">Concientizar sobre contaminación y deforestación</h3>
+                    <p class="mt-2" style="color:#2a5a4a;">Información que inspira acción contra el daño ambiental.</p>
+                </div>
+                <div class="card-frutiger fade-up text-center" style="transition-delay:0.2s;">
+                    <span style="font-size:3rem;">💧</span>
+                    <h3 class="font-bold text-xl mt-4" style="color:#0b5a4a;">Promover el ahorro de agua</h3>
+                    <p class="mt-2" style="color:#2a5a4a;">Cada gota cuenta para un futuro sustentable.</p>
+                </div>
+                <div class="card-frutiger fade-up text-center md:col-span-3 md:w-1/2 md:mx-auto" style="transition-delay:0.3s;">
+                    <span style="font-size:3rem;">♻️</span>
+                    <h3 class="font-bold text-xl mt-4" style="color:#0b5a4a;">Fomentar el reciclaje y la reducción de residuos</h3>
+                    <p class="mt-2" style="color:#2a5a4a;">Transformamos desechos en oportunidades para el planeta.</p>
+                </div>
+            </div>
+
+            <!-- Misión y Visión -->
+            <div class="grid md:grid-cols-2 gap-8 mt-20">
+                <div class="glass p-8 md:p-10 fade-up" style="background: rgba(255,255,255,0.3);">
+                    <span style="font-size:2.8rem;">🎯</span>
+                    <h3 class="font-bold text-2xl mt-3" style="color:#0b4a3a;">Misión</h3>
+                    <p class="mt-3 text-lg" style="color:#1d5a4a; font-weight:500;">
+                        Lograr un México alejado de la contaminación y donde las personas convivan de manera responsable con la fauna y la naturaleza.
+                    </p>
+                </div>
+                <div class="glass p-8 md:p-10 fade-up" style="background: rgba(255,255,255,0.3); transition-delay:0.1s;">
+                    <span style="font-size:2.8rem;">🔭</span>
+                    <h3 class="font-bold text-2xl mt-3" style="color:#0b4a3a;">Visión</h3>
+                    <p class="mt-3 text-lg" style="color:#1d5a4a; font-weight:500;">
+                        Para el año 2080, construir un México limpio, con especies protegidas y una sociedad completamente consciente de la importancia del medio ambiente.
+                    </p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ====== ACCIONES (Menú) ====== -->
+    <section id="acciones" class="py-24 relative" style="background: linear-gradient(180deg, #b5e8f7, #d4f5e9);">
+        <div class="max-w-7xl mx-auto px-4">
+            <div class="text-center fade-up">
+                <span class="inline-block px-5 py-2 rounded-full text-sm font-bold text-white mb-2" style="background: linear-gradient(135deg,#2d8a7a,#4caf9e);">🌿 Menú de Acciones</span>
+                <h2 class="text-4xl md:text-5xl font-bold mt-2 title-gradient">¡Actúa por el Planeta!</h2>
+            </div>
+
+            <div class="flex flex-wrap justify-center gap-4 mt-12 fade-up">
+                <div class="dropdown-acciones">
+                    <button class="btn-glossy">🌱 Participar en jornadas de limpieza ▾</button>
+                    <div class="dropdown-content">
+                        <a href="#"><span>🧹</span> Limpieza de parques</a>
+                        <a href="#"><span>🏖️</span> Limpieza de playas</a>
+                        <a href="#"><span>🌊</span> Limpieza de ríos</a>
+                    </div>
+                </div>
+                <div class="dropdown-acciones">
+                    <button class="btn-glossy">🌳 Plantar un árbol ▾</button>
+                    <div class="dropdown-content">
+                        <a href="#"><span>🌲</span> En tu comunidad</a>
+                        <a href="#"><span>🌴</span> En áreas reforestadas</a>
+                        <a href="#"><span>🌱</span> Adopta un árbol</a>
+                    </div>
+                </div>
+                <div class="dropdown-acciones">
+                    <button class="btn-glossy">📢 Reportar contaminación ▾</button>
+                    <div class="dropdown-content">
+                        <a href="#"><span>🏭</span> Contaminación industrial</a>
+                        <a href="#"><span>🚮</span> Tiraderos clandestinos</a>
+                        <a href="#"><span>💨</span> Contaminación del aire</a>
+                    </div>
+                </div>
+                <div class="dropdown-acciones">
+                    <button class="btn-glossy">🤝 Unirse como voluntario ▾</button>
+                    <div class="dropdown-content">
+                        <a href="#"><span>📋</span> Registro de voluntarios</a>
+                        <a href="#"><span>🎓</span> Voluntariado escolar</a>
+                        <a href="#"><span>🏢</span> Voluntariado corporativo</a>
+                    </div>
+                </div>
+                <div class="dropdown-acciones">
+                    <button class="btn-glossy">📦 Donar materiales reciclables ▾</button>
+                    <div class="dropdown-content">
+                        <a href="#"><span>📰</span> Papel y cartón</a>
+                        <a href="#"><span>🥫</span> Latas y aluminio</a>
+                        <a href="#"><span>🧴</span> Plásticos</a>
+                    </div>
+                </div>
+                <div class="dropdown-acciones">
+                    <button class="btn-glossy">🎓 Asistir a talleres ecológicos ▾</button>
+                    <div class="dropdown-content">
+                        <a href="#"><span>🌿</span> Compostaje</a>
+                        <a href="#"><span>♻️</span> Reciclaje creativo</a>
+                        <a href="#"><span>🌻</span> Huertos urbanos</a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ====== SERVICIOS ====== -->
+    <section id="servicios" class="py-24 relative" style="background: linear-gradient(180deg, #d4f5e9, #b5e8f7);">
+        <div class="max-w-7xl mx-auto px-4">
+            <div class="text-center fade-up">
+                <span class="inline-block px-5 py-2 rounded-full text-sm font-bold text-white mb-2" style="background: linear-gradient(135deg,#2d8a7a,#4caf9e);">🌟 Servicios para la Comunidad</span>
+                <h2 class="text-4xl md:text-5xl font-bold mt-2 title-gradient">Programas EcoFuturo</h2>
+            </div>
+
+            <div class="grid sm:grid-cols-2 lg:grid-cols-3 gap-6 mt-16">
+                <div class="card-frutiger fade-up">
+                    <span style="font-size:2.8rem;">♻️</span>
+                    <h3 class="font-bold text-xl mt-3" style="color:#0b5a4a;">Programa de Reciclaje</h3>
+                    <p class="mt-2" style="color:#2a5a4a;">Recolección y clasificación de residuos para darles una segunda vida.</p>
+                </div>
+                <div class="card-frutiger fade-up" style="transition-delay:0.05s;">
+                    <span style="font-size:2.8rem;">🌳</span>
+                    <h3 class="font-bold text-xl mt-3" style="color:#0b5a4a;">Reforestación</h3>
+                    <p class="mt-2" style="color:#2a5a4a;">Plantación de árboles en parques y áreas afectadas por deforestación.</p>
+                </div>
+                <div class="card-frutiger fade-up" style="transition-delay:0.1s;">
+                    <span style="font-size:2.8rem;">📖</span>
+                    <h3 class="font-bold text-xl mt-3" style="color:#0b5a4a;">Educación Ambiental</h3>
+                    <p class="mt-2" style="color:#2a5a4a;">Charlas y talleres para escuelas y comunidades sobre sustentabilidad.</p>
+                </div>
+                <div class="card-frutiger fade-up" style="transition-delay:0.15s;">
+                    <span style="font-size:2.8rem;">💧</span>
+                    <h3 class="font-bold text-xl mt-3" style="color:#0b5a4a;">Conservación del Agua</h3>
+                    <p class="mt-2" style="color:#2a5a4a;">Campañas para reducir el desperdicio y proteger fuentes hídricas.</p>
+                </div>
+                <div class="card-frutiger fade-up lg:col-span-2 lg:col-start-2 lg:w-2/3" style="transition-delay:0.2s;">
+                    <span style="font-size:2.8rem;">🐾</span>
+                    <h3 class="font-bold text-xl mt-3" style="color:#0b5a4a;">Protección de la Fauna</h3>
+                    <p class="mt-2" style="color:#2a5a4a;">Apoyo a proyectos de conservación de especies y rescate de animales.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ====== DEPARTAMENTOS ====== -->
+    <section class="py-20" style="background: linear-gradient(180deg, #b5e8f7, #a8e6cf);">
+        <div class="max-w-7xl mx-auto px-4">
+            <div class="text-center fade-up">
+                <h2 class="text-4xl md:text-5xl font-bold title-gradient">Departamentos Importantes</h2>
+            </div>
+            <div class="grid sm:grid-cols-2 lg:grid-cols-4 gap-6 mt-14">
+                <div class="glass p-6 text-center fade-up" style="background: rgba(255,255,255,0.25);">
+                    <span style="font-size:2.4rem;">🗣️</span>
+                    <h3 class="font-bold text-lg mt-2" style="color:#0b4a3a;">Atención Ciudadana</h3>
+                    <p class="text-sm mt-1" style="color:#2a5a4a;">Resuelve dudas y recibe sugerencias.</p>
+                </div>
+                <div class="glass p-6 text-center fade-up" style="background: rgba(255,255,255,0.25); transition-delay:0.05s;">
+                    <span style="font-size:2.4rem;">📚</span>
+                    <h3 class="font-bold text-lg mt-2" style="color:#0b4a3a;">Educación Ambiental</h3>
+                    <p class="text-sm mt-1" style="color:#2a5a4a;">Organiza cursos y actividades educativas.</p>
+                </div>
+                <div class="glass p-6 text-center fade-up" style="background: rgba(255,255,255,0.25); transition-delay:0.1s;">
+                    <span style="font-size:2.4rem;">🚨</span>
+                    <h3 class="font-bold text-lg mt-2" style="color:#0b4a3a;">Emergencias Ambientales</h3>
+                    <p class="text-sm mt-1" style="color:#2a5a4a;">Atiende reportes de contaminación y daños ecológicos.</p>
+                </div>
+                <div class="glass p-6 text-center fade-up" style="background: rgba(255,255,255,0.25); transition-delay:0.15s;">
+                    <span style="font-size:2.4rem;">🔬</span>
+                    <h3 class="font-bold text-lg mt-2" style="color:#0b4a3a;">Investigación y Conservación</h3>
+                    <p class="text-sm mt-1" style="color:#2a5a4a;">Desarrolla proyectos para proteger ecosistemas.</p>
+                </div>
+            </div>
+            <div class="glass p-6 md:p-8 mt-8 text-center fade-up" style="background: rgba(255,255,255,0.3); max-width:500px; margin-left:auto; margin-right:auto;">
+                <span style="font-size:2rem;">📢</span>
+                <h3 class="font-bold text-xl" style="color:#0b4a3a;">Canal de Denuncias</h3>
+                <p class="mt-1" style="color:#2a5a4a;">Recibe reportes sobre tala ilegal, contaminación y maltrato ambiental.</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- ====== CONTACTO ====== -->
+    <section id="contacto" class="py-24 relative" style="background: linear-gradient(180deg, #a8e6cf, #87CEEB);">
+        <div class="max-w-7xl mx-auto px-4">
+            <div class="text-center fade-up">
+                <span class="inline-block px-5 py-2 rounded-full text-sm font-bold text-white mb-2" style="background: linear-gradient(135deg,#2d8a7a,#4caf9e);">📞 Contacto</span>
+                <h2 class="text-4xl md:text-5xl font-bold mt-2 title-gradient">Estamos para Ayudarte</h2>
+            </div>
+
+            <div class="grid md:grid-cols-2 gap-12 mt-14">
+                <div class="fade-up space-y-6">
+                    <div class="glass p-6" style="background: rgba(255,255,255,0.3);">
+                        <span style="font-size:1.8rem;">🚨</span>
+                        <p class="font-bold text-xl" style="color:#0b4a3a;">Emergencias Ambientales</p>
+                        <p class="text-lg" style="color:#1d5a4a;">📞 800-ECO-2026</p>
+                    </div>
+                    <div class="glass p-6" style="background: rgba(255,255,255,0.3);">
+                        <span style="font-size:1.8rem;">🗣️</span>
+                        <p class="font-bold text-xl" style="color:#0b4a3a;">Atención Ciudadana</p>
+                        <p class="text-lg" style="color:#1d5a4a;">📞 800-555-VERDE</p>
+                    </div>
+                    <div class="glass p-6" style="background: rgba(255,255,255,0.3);">
+                        <span style="font-size:1.8rem;">📧</span>
+                        <p class="font-bold text-xl" style="color:#0b4a3a;">Correos</p>
+                        <p style="color:#1d5a4a;">contacto@ecofuturo.org</p>
+                        <p style="color:#1d5a4a;">denuncias@ecofuturo.org</p>
+                    </div>
+                </div>
+
+                <div class="fade-up space-y-6">
+                    <h3 class="font-bold text-2xl" style="color:#0b4a3a;">🏢 Nuestras Oficinas</h3>
+                    <div class="glass p-5" style="background: rgba(255,255,255,0.25);">
+                        <p class="font-bold" style="color:#0b4a3a;">Oficina Central</p>
+                        <p style="color:#1d5a4a;">Av. Bosques Sustentables #100<br />Parque Ecológico Nacional<br />Ciudad Verde, México</p>
+                    </div>
+                    <div class="glass p-5" style="background: rgba(255,255,255,0.25);">
+                        <p class="font-bold" style="color:#0b4a3a;">Oficina Norte</p>
+                        <p style="color:#1d5a4a;">Blvd. Natura #245<br />Monterrey, Nuevo León</p>
+                    </div>
+                    <div class="glass p-5" style="background: rgba(255,255,255,0.25);">
+                        <p class="font-bold" style="color:#0b4a3a;">Oficina Sur</p>
+                        <p style="color:#1d5a4a;">Av. Biodiversidad #78<br />Mérida, Yucatán</p>
+                    </div>
+                    <p style="color:#2a5a4a; font-style:italic;">📍 Ubicaciones ficticias para proyecto escolar.</p>
+                </div>
+            </div>
+
+            <!-- Redes Sociales -->
+            <div class="mt-16 text-center fade-up">
+                <h3 class="font-bold text-2xl" style="color:#0b4a3a;">🌐 Redes Sociales</h3>
+                <div class="flex flex-wrap justify-center gap-4 mt-6">
+                    <span class="glass px-5 py-3 font-semibold" style="background: rgba(255,255,255,0.3); color:#0b5a4a;">📘 EcoFuturo Oficial</span>
+                    <span class="glass px-5 py-3 font-semibold" style="background: rgba(255,255,255,0.3); color:#0b5a4a;">📸 @EcoFuturoMX</span>
+                    <span class="glass px-5 py-3 font-semibold" style="background: rgba(255,255,255,0.3); color:#0b5a4a;">🐦 @EcoFuturoMX</span>
+                    <span class="glass px-5 py-3 font-semibold" style="background: rgba(255,255,255,0.3); color:#0b5a4a;">🎵 @EcoFuturoVerde</span>
+                    <span class="glass px-5 py-3 font-semibold" style="background: rgba(255,255,255,0.3); color:#0b5a4a;">▶️ EcoFuturo México</span>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ====== NOTICIAS Y PROYECTOS ====== -->
+    <section id="noticias" class="py-24" style="background: linear-gradient(180deg, #87CEEB, #b5e8f7);">
+        <div class="max-w-7xl mx-auto px-4">
+            <div class="text-center fade-up">
+                <span class="inline-block px-5 py-2 rounded-full text-sm font-bold text-white mb-2" style="background: linear-gradient(135deg,#2d8a7a,#4caf9e);">📰 Noticias y Proyectos</span>
+                <h2 class="text-4xl md:text-5xl font-bold mt-2 title-gradient">Nuestras Iniciativas</h2>
+            </div>
+
+            <div class="grid sm:grid-cols-2 lg:grid-cols-4 gap-6 mt-14">
+                <div class="card-frutiger fade-up">
+                    <span style="font-size:2.4rem;">🌳</span>
+                    <h3 class="font-bold text-lg mt-2" style="color:#0b4a3a;">Reforestación 2026</h3>
+                    <p style="color:#2a5a4a;">Meta de plantar 50,000 árboles en todo México.</p>
+                </div>
+                <div class="card-frutiger fade-up" style="transition-delay:0.05s;">
+                    <span style="font-size:2.4rem;">♻️</span>
+                    <h3 class="font-bold text-lg mt-2" style="color:#0b4a3a;">Recicla por tu Futuro</h3>
+                    <p style="color:#2a5a4a;">Instalación de nuevos centros de reciclaje comunitarios.</p>
+                </div>
+                <div class="card-frutiger fade-up" style="transition-delay:0.1s;">
+                    <span style="font-size:2.4rem;">💧</span>
+                    <h3 class="font-bold text-lg mt-2" style="color:#0b4a3a;">Agua para Todos</h3>
+                    <p style="color:#2a5a4a;">Campaña nacional para reducir el desperdicio de agua.</p>
+                </div>
+                <div class="card-frutiger fade-up" style="transition-delay:0.15s;">
+                    <span style="font-size:2.4rem;">🐾</span>
+                    <h3 class="font-bold text-lg mt-2" style="color:#0b4a3a;">Protección de Especies</h3>
+                    <p style="color:#2a5a4a;">Programa de monitoreo y rescate de especies en peligro.</p>
+                </div>
+            </div>
+
+            <!-- Historias de Éxito -->
+            <div class="mt-20 fade-up">
+                <h3 class="text-3xl font-bold text-center title-gradient">⭐ Historias de Éxito</h3>
+                <div class="grid md:grid-cols-3 gap-6 mt-10">
+                    <div class="glass p-6" style="background: rgba(255,255,255,0.3);">
+                        <span style="font-size:2rem;">⭐</span>
+                        <p class="mt-2 italic" style="color:#1d5a4a;">"Gracias a EcoFuturo, nuestro parque local volvió a tener áreas verdes y espacios limpios."</p>
+                        <p class="font-bold mt-2" style="color:#0b4a3a;">— María G., voluntaria</p>
+                    </div>
+                    <div class="glass p-6" style="background: rgba(255,255,255,0.3);">
+                        <span style="font-size:2rem;">⭐</span>
+                        <p class="mt-2 italic" style="color:#1d5a4a;">"Aprendimos a reciclar correctamente y redujimos nuestros residuos escolares en un 40%."</p>
+                        <p class="font-bold mt-2" style="color:#0b4a3a;">— Escuela Primaria Horizonte</p>
+                    </div>
+                    <div class="glass p-6" style="background: rgba(255,255,255,0.3);">
+                        <span style="font-size:2rem;">⭐</span>
+                        <p class="mt-2 italic" style="color:#1d5a4a;">"Las jornadas de limpieza mejoraron significativamente nuestra comunidad."</p>
+                        <p class="font-bold mt-2" style="color:#0b4a3a;">— Carlos R., vecino</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ====== CHAT ECOBOT ====== -->
+    <section class="py-20" style="background: linear-gradient(180deg, #b5e8f7, #d4f5e9);">
+        <div class="max-w-4xl mx-auto px-4">
+            <div class="glass p-6 md:p-10 fade-up" style="background: rgba(255,255,255,0.3);">
+                <div class="flex items-center gap-4 mb-6">
+                    <span style="font-size:2.6rem;">🤖</span>
+                    <div>
+                        <h3 class="font-bold text-2xl" style="color:#0b4a3a;">Chat con IA EcoBot</h3>
+                        <p style="color:#2a5a4a; font-weight:500;">Online • Pregunta sobre cómo ayudar al planeta</p>
+                    </div>
+                </div>
+
+                <div id="chat-box" class="space-y-4 mb-6 pr-2" style="max-height:340px;">
+                    <div class="flex justify-start">
+                        <div class="msg-bot">🌱 ¡Hola! Soy EcoBot. ¿Cómo puedo ayudarte a cuidar el medio ambiente?</div>
+                    </div>
+                    <div class="flex justify-start">
+                        <div class="msg-bot">💡 Puedes preguntarme sobre reciclaje, ahorro de agua, reforestación y más.</div>
+                    </div>
+                </div>
+
+                <div class="flex gap-3 items-center">
+                    <input id="chatInput" type="text" class="input-chat" placeholder="Escribe tu pregunta aquí..." />
+                    <button id="sendBtn" class="btn-glossy" style="padding:14px 24px;">Enviar</button>
+                </div>
+                <p class="text-xs mt-3 text-right" style="color:#2a5a4a; opacity:0.7;">EcoBot responde con consejos ambientales</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- ====== FOOTER ====== -->
+    <footer class="py-10 text-center" style="background: #0b4a3a; color: #d4f5e9;">
+        <div class="max-w-7xl mx-auto px-4">
+            <p class="text-2xl font-bold">🌿 EcoFuturo</p>
+            <p class="mt-2">Protegiendo el medio ambiente para las futuras generaciones</p>
+            <div class="flex justify-center gap-6 mt-6 flex-wrap">
+                <a href="#inicio" style="color:#b5e8f7;">Inicio</a>
+                <a href="#quienes" style="color:#b5e8f7;">¿Quiénes Somos?</a>
+                <a href="#servicios" style="color:#b5e8f7;">Servicios</a>
+                <a href="#contacto" style="color:#b5e8f7;">Contacto</a>
+                <a href="#noticias" style="color:#b5e8f7;">Noticias</a>
+            </div>
+            <p class="mt-6 text-sm opacity-70">© 2026 EcoFuturo — Proyecto escolar. Todos los derechos reservados.</p>
+        </div>
+    </footer>
+
+    <!-- ====== JAVASCRIPT ====== -->
+    <script>
+        // ====== BURBUJAS ======
+        (function createBubbles() {
+            const container = document.getElementById('bubblesContainer');
+            if (!container) return;
+            const count = 22;
+            for (let i = 0; i < count; i++) {
+                const bubble = document.createElement('div');
+                bubble.className = 'bubble';
+                const size = 20 + Math.random() * 70;
+                bubble.style.width = size + 'px';
+                bubble.style.height = size + 'px';
+                bubble.style.left = Math.random() * 100 + '%';
+                bubble.style.animationDuration = (10 + Math.random() * 14) + 's';
+                bubble.style.animationDelay = (Math.random() * 8) + 's';
+                bubble.style.opacity = 0.2 + Math.random() * 0.4;
+                container.appendChild(bubble);
+            }
+        })();
+
+        // ====== FADE UP ON SCROLL ======
+        const fadeEls = document.querySelectorAll('.fade-up');
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.classList.add('show');
+                }
+            });
+        }, { threshold: 0.15 });
+        fadeEls.forEach(el => observer.observe(el));
+
+        // ====== MOBILE MENU ======
+        const menuToggle = document.getElementById('menuToggle');
+        const mobileMenu = document.getElementById('mobileMenu');
+        menuToggle.addEventListener('click', () => {
+            mobileMenu.classList.toggle('hidden');
+        });
+        // Cerrar menú al hacer clic en un enlace
+        mobileMenu.querySelectorAll('a').forEach(link => {
+            link.addEventListener('click', () => {
+                mobileMenu.classList.add('hidden');
+            });
+        });
+
+        // ====== CHATBOT ======
+        const chatBox = document.getElementById('chat-box');
+        const chatInput = document.getElementById('chatInput');
+        const sendBtn = document.getElementById('sendBtn');
+
+        const respuestas = {
+            'reciclar': '♻️ ¡Claro! Puedes separar tus residuos en orgánicos, plásticos, vidrio, papel y metal. Llévalos a centros de reciclaje o únete a nuestros programas comunitarios.',
+            'ahorrar agua': '💧 Cierra la llave mientras te cepillas los dientes, repara fugas y reutiliza el agua de la lavadora para limpiar. ¡Cada gota cuenta!',
+            'plastico': '🚯 Reduce el uso de plásticos de un solo uso: lleva tu botella reutilizable, bolsas de tela y evita los empaques innecesarios.',
+            'arbol': '🌳 ¡Planta un árbol! Puedes participar en nuestras jornadas de reforestación o adoptar un árbol en tu comunidad. Los árboles limpian el aire y dan sombra.',
+            'contaminacion': '📢 Reporta la contaminación a nuestro canal de denuncias: denuncias@ecofuturo.org o llama al 800-ECO-2026.',
+            'energia': '💡 Ahorra energía apagando luces que no uses, desconectando aparatos y usando focos LED. La energía limpia comienza en casa.',
+            'reciclaje': '♻️ Separar residuos, compostar orgánicos y llevar reciclables a centros de acopio. ¡Cada material cuenta para un futuro más verde!',
+            'default': '🌱 ¡Excelente pregunta! Puedes reciclar, ahorrar agua, reducir el uso de plástico y participar en actividades de reforestación. ¿Quieres saber más sobre algún tema en específico?'
+        };
+
+        function getAnswer(text) {
+            const lower = text.toLowerCase();
+            if (lower.includes('reciclar') || lower.includes('reciclaje') || lower.includes('residuos')) return respuestas['reciclaje'];
+            if (lower.includes('agua') || lower.includes('ahorrar agua') || lower.includes('gotas')) return respuestas['ahorrar agua'];
+            if (lower.includes('plastico') || lower.includes('plástico') || lower.includes('bolsa')) return respuestas['plastico'];
+            if (lower.includes('arbol') || lower.includes('árbol') || lower.includes('reforest') || lower.includes('plantar')) return respuestas['arbol'];
+            if (lower.includes('contamin') || lower.includes('denuncia') || lower.includes('tala')) return respuestas['contaminacion'];
+            if (lower.includes('energia') || lower.includes('luz') || lower.includes('electricidad')) return respuestas['energia'];
+            return respuestas['default'];
+        }
+
+        function addMessage(text, type) {
+            const div = document.createElement('div');
+            div.className = 'flex justify-' + (type === 'user' ? 'end' : 'start');
+            const inner = document.createElement('div');
+            inner.className = type === 'user' ? 'msg-user' : 'msg-bot';
+            inner.textContent = text;
+            div.appendChild(inner);
+            chatBox.appendChild(div);
+            chatBox.scrollTop = chatBox.scrollHeight;
+        }
+
+        function handleSend() {
+            const text = chatInput.value.trim();
+            if (!text) return;
+            addMessage(text, 'user');
+            chatInput.value = '';
+            setTimeout(() => {
+                const answer = getAnswer(text);
+                addMessage(answer, 'bot');
+            }, 400 + Math.random() * 300);
+        }
+
+        sendBtn.addEventListener('click', handleSend);
+        chatInput.addEventListener('keydown', (e) => {
+            if (e.key === 'Enter') handleSend();
+        });
+
+        // Mensaje de bienvenida inicial ya está en el HTML
+        console.log('🌿 EcoFuturo — Web Frutiger Aero cargada con éxito');
+    </script>
+</body>
+</html>
